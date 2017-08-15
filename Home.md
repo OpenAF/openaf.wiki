@@ -1,4 +1,4 @@
-![](http://openaf.io/oaf.png)
+# OpenAF
 
 ## Installing 
 
