@@ -19,3 +19,20 @@ java -jar openaf.jar --install
 ````bash
 openaf --update
 ````
+
+## Building
+
+After cloning the repository locally execute: 
+````bash 
+ojob build.yaml
+````
+
+## Testing a build
+
+After building, on the tests sub-folder, the recommend way is to use the just openaf just built:
+
+````bash
+ojob autoTestAll.yaml
+````
+
+But you can use a previous stable openaf build if the ow.test and ojob functionality could be broken by your changes.
