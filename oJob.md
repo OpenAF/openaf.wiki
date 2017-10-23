@@ -55,9 +55,9 @@ Each job definition has the following possible entries:
 | Entry | Type | Mandatory? | Description |
 |-------|------|------------|-------------|
 | name  | _string_ | _yes_ | _The **unique name** of the job._ |
-| deps  | _array_ | _no_ | _An array/list of job dependencies where you refer other jobs by their unique name._ |
 | args  | _map/array_ | _no_ | _A map of arguments to be used by the job. It will be available on openaf code as a "args" map. If instead of a map is defined as an array it will execute the job for each array entry that will represent each job execution map of arguments._ |
 | exec  | _string_ | _no_ | _OpenAF code that gets executed for this job. If it throws an exception the job will fail otherwise it will be considered successful._ |
+| deps  | _array_ | _no_ | _An array of job dependencies where you refer other jobs by their unique name or a map with the following entries: name, onSuccess, onFail. The onSuccess and onFail can be used to define OpenAF code to execute on the success or failure of the job dependency executions. If the code returns true it will be consider as a satisfied dependency allowing the current job definition to execute, if false it will be consider that the current job definition can't be executed._ |
 | type  | _string_ | _no_ | _The oJob type. By default they are of type "single". But you can specify other types of jobs like shutdown, periodic and "jobs". See more on the job types sub-chapter._ |
 | typeArgs | _map_ | _no_ | _A map of arguments to be provided for each job type. See more on the job types sub-chapter._ |
 | from  | _string_ | _no_ | _The name of a job whose execution will be prefixed (like a document header) with the current job execution (e.g. if you want all job executions to execute another job initially)._ |
@@ -130,11 +130,50 @@ _Why isn't there a “startup” type? That's because you control what runs firs
 
 "The mother of all jobs" in the sense that will execute any other provided ojob yaml file with it's jobs and todo. The arguments received by this job will be passed through as arguments all jobs in the ojob yaml file. It has one typeArgs: file. This argument is the file path to the other ojob yaml file.
 
-_tbc_
+````yaml
+jobs:
+   - name    : Do stuff for a date
+     type    : jobs
+     typeArgs:
+        file: lotsOfStuff.yaml
+     args    :
+        dateToProcess: 20170101
+   
+   - name    : Done
+     deps    :
+        - Do stuff for a date
+     exec    : >
+       print("Finally... everything is done.");
+       
+todo:
+   - Do stuff for a date
+   - Done
+````
 
 ## todo entry
 
-This is where you define the list of what needs to be done.
+This is where you define the list of what needs to be done (e.g. to do). Let's consider the example: 
+
+````yaml
+jobs:
+   - name: Get eggs
+   - name: Get sugar
+   - name: Get floor
+   
+   - name: Make cake
+     deps:
+       - Get eggs
+       - Get sugar
+       - Get floor
+
+todo:
+   - Get eggs
+   - Get sugar
+   - Get floor
+   - Make cake
+````
+
+oJob will try to "Get eggs", "Get sugar", "Get floor" and "Make cake" in parallel. Since "Make cake" depends on the success of "Get eggs", "Get sugar", "Get floor" it won't start until all of them end successfully. This behavior can be changed by the ojob.sequential = true where oJob will honor the order of the todo list and execute subsequent job only when the previous and ended it's execution (but this doesn't disable the job dependencies check).
 
 _tbc_
 
