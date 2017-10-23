@@ -150,7 +150,7 @@ todo:
    - Done
 ````
 
-## todo entry
+## todo
 
 This is where you define the list of what needs to be done (e.g. to do). Let's consider the example: 
 
