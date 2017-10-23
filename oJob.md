@@ -80,6 +80,27 @@ This job when included on a todo list will execute on a separate thread the job 
 | cron | _string_ | _no_ | _If defined, a minutes-based (e.g. * * * * *) or seconds-based (e.g. * * * * * *) cron-like expression to indicate if the job should run between. This cron expression will be checked for on the start of each timeInterval._ |
 | waitForFinish | _boolean_ | _no_ | _If defined and set to true the timeInterval is considered from the end of execution (even if bigger than the defined timeInterval). Thus preventing more than one concurrent execution to occur. If not defined or set to false the timeInterval is considered from the beginning of execution. So even if the first execution didn't end and second will start if the timeInterval has reach it's end._ |
 
+Example:
+
+````yaml
+ojob:
+   daemon: true
+
+jobs:
+   # Say the time regularly
+   - name         : Say the time
+     type         : periodic
+     typeArgs     :
+     timeInterval : 1000 
+     waitForFinish: false
+     cron         : */5 * * * * *
+     exec         : >
+        print(new Date());
+
+todo:
+   - Say the time
+````
+
 #### shutdown
 
 This is equivalent to single but it will only be triggered on the end of the oJob script or if a shutdown signal is received. It's ideal use is closing open connections, saving data before a crash, etc... It has no typeArgs available.
