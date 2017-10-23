@@ -150,7 +150,7 @@ todo:
    - Done
 ````
 
-## todo
+# Todo
 
 This is where you define the list of what needs to be done (e.g. to do). Let's consider the example: 
 
@@ -175,16 +175,117 @@ todo:
 
 oJob will try to "Get eggs", "Get sugar", "Get floor" and "Make cake" in parallel. Since "Make cake" depends on the success of "Get eggs", "Get sugar", "Get floor" it won't start until all of them end successfully. This behavior can be changed by the ojob.sequential = true where oJob will honor the order of the todo list and execute subsequent job only when the previous and ended it's execution (but this doesn't disable the job dependencies check).
 
-_tbc_
+But each job execution might require different arguments. In this case, different quantities. So on "todo" you can specify arguments to execute each job:
 
-## include entry
+````yaml
+todo:
+   - name: Get eggs
+     args:
+        howMany: 2
+        size   : L
 
-This is where you can include other ojob files with more job definitions.
+   - name: Get sugar
+     args:
+        cups: 1.5
 
-_tbc_
+   - Get floor
+   - Make cake
+```` 
 
-## ojob entry
+If you instead of a map you provide a list/array then the job will be execute with each list of arguments provided on the list:
 
-This is where you set specific settings on how the ojob should run.
+````yaml
+todo:
+   - name: Get eggs
+     args:
+        howMany: 8
+        size   : L
 
-_tbc_
+   - name: Get sugar
+     args:
+        cups: 5
+
+   - Get floor
+
+   - name: Make cake
+     args:
+        - name           : Chocolate cake
+          typeOfChocolate: milk
+        - name           : Dark chocolate cake
+          typeOfChocolate: dark
+````
+
+# Include
+
+This is where you can include other ojob files with more job definitions. This allows for having modular ojob files with different type of jobs. It's basically an array/list of file paths. The files will be searched on the current path and on the installed oPacks. So if you install [oJob-common](https://github.com/OpenAF/oJob-common), for example, you can include existing job definitions in other ojob files:
+
+````yaml
+include:
+   - oJobSSH.yaml
+
+jobs:
+   - name: print remote cpuinfo
+     to  : SSH Exec
+     args:
+       host : some.host
+       login: mylogin
+       pass : mypassword
+       cmd  : >
+          cat /proc/cpuinfo
+
+todo:
+  - print remote cpuinfo
+````
+
+# oJob
+
+This is where you set specific settings on how the ojob should run. Here is a list:
+
+| Entry | Type | Description |
+|-------|------|-------------|
+| log | _boolean_ | _Determines if it should use startLog to log into the __log channel._ |
+| logArgs | _boolean_ | _If true the arguments provided to each job execution will be logged (defaults to false)._ |
+| unique | _boolean_ | _Map to ensure that only one instance of ojob runs. The map can define pidFile (defaults to ojob.pid) and killPrevious (defaults to false)._ |
+| sequential | _boolean_ | _If true each todo entry will be executed only when the previous has ended it's execution. Otherwise it will try to execute in parallel._ |
+| daemon | _boolean_ | _If true the ojob will behave like a daemon. It will only exit if the process is killed or if executed with the arguments stop, forcestop or restart._ | 
+| numThreads | _number_ | _Force the maximum number of threads to use. If not defined it will try to automatically assess an ideal number of threads to use._ |
+
+## channels
+
+This is actually a map to define the channel use in the ojob:
+
+| Entry | Type | Description |
+|-------|------|-------------|
+| expose | _boolean_ | _Determines if channels should be exposed externally._ | 
+| port | _number_ | _If expose = true then defines the host port to use to expose channels._ |
+| host | _string_ | _If expose = true then defines the network interface on which to expose channels._ |
+| keyStorePath | _string_ | _If expose = true then defines where SSL keys are stored to use HTTPS._ |
+| keyPassword | _string_ | _If expose = true and a keyStorePath was defined, defines the password to use to open the corresponding key store._ | 
+| permissions | _string_ | _General permissions for anonymous access (r = read, w = write). Defaults to "r"._ |
+| list | _array_ | _If expose = true specifies which channels should be exposed (default is all)._ |
+| auth | _array_ | _Array of maps to provide http authentication when accessing channels. Each map should have a login, a pass and permissions._ |
+
+# oJob command-line
+
+To execute a ojob you can simple execute:
+
+````bash
+ojob myrecipe.yaml
+````
+
+You can add arguments that will be available to all jobs in the file as arguments:
+
+````bash
+ojob myrecipe.yaml typeOfChocolate=dark nameOfCake=My\ dark\ cake
+````
+
+You can also use the following extra options:
+
+| Option | Description |
+|--------|-------------|
+| -compile | Processes all includes and the current file to produce a single YAML output. |
+| -tojson | Processes all includes and the current file to produce a single JSON output. Useful to debug any YAML parsing issues. |
+| -jobs | List all the jobs available including the ones defined in includes. |
+| -todo | List the final todo list after processing all includes and the current file. | 
+| -deps | Tries to provide a human readable representation of the dependencies between all jobs in includes and on the current file. |
+| -jobhelp | Display any available help information for a job. Can include extra help of jobs defined in "from" an "to" |
