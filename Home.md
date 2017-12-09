@@ -1,5 +1,12 @@
 # OpenAF
 
+## Download
+
+| Build | URL |
+|:----- |:--- |
+| Latest stable build | https://openaf.io/openaf.jar |
+| Latest nightly build | https://openaf.io/nightly/openaf.jar |
+
 ## Installing 
 
 ````bash
