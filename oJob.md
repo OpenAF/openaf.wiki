@@ -89,9 +89,9 @@ jobs:
    - name         : Say the time
      type         : periodic
      typeArgs     :
-     timeInterval : 1000 
-     waitForFinish: false
-     cron         : */5 * * * * *
+        timeInterval : 1000 
+        waitForFinish: false
+        cron         : */5 * * * * *
      exec         : >
         print(new Date());
 
