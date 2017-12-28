@@ -1,6 +1,6 @@
 oJob is an automated OpenAF job executor. It basically tries to modularize and organize script processing hiding most of the complexity of handling execution dependencies, parallel processing, running scripts as daemons, remote coordinated job execution, reusable modules for multiple targets, etc.
 
-A oJob is mainly defined by a YAML file that looks like a shopping list:
+A oJob is mainly defined by a YAML file (although it can also be defined in JSON) that looks like a shopping list:
 
 ````yaml
 jobs:
