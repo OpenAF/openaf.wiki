@@ -1,11 +1,9 @@
-# bsdiff
-
-* [BSDiff.BSDiff](#BSDiff.BSDiff)
-* [BSDiff.diff](#BSDiff.diff)
-* [BSDiff.diffBytes](#BSDiff.diffBytes)
-* [BSDiff.getCompression](#BSDiff.getCompression)
-* [BSDiff.patchBytes](#BSDiff.patchBytes)
-* [BSDiff.setCompression](#BSDiff.setCompression)
+* [BSDiff.BSDiff](#bsdiffbsdiff)
+* [BSDiff.diff](#bsdiffdiff)
+* [BSDiff.diffBytes](#bsdiffdiffbytes)
+* [BSDiff.getCompression](#bsdiffgetcompression)
+* [BSDiff.patchBytes](#bsdiffpatchbytes)
+* [BSDiff.setCompression](#bsdiffsetcompression)
 
 ----
 

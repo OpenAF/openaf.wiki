@@ -1,16 +1,14 @@
-# ow.test
-
-* [ow.test.assert](#ow.test.assert)
-* [ow.test.getChannel](#ow.test.getChannel)
-* [ow.test.reset](#ow.test.reset)
-* [ow.test.setMemoryProfile](#ow.test.setMemoryProfile)
-* [ow.test.setOutput](#ow.test.setOutput)
-* [ow.test.setShowStackTrace](#ow.test.setShowStackTrace)
-* [ow.test.start](#ow.test.start)
-* [ow.test.stop](#ow.test.stop)
-* [ow.test.test](#ow.test.test)
-* [ow.test.testExternally](#ow.test.testExternally)
-* [ow.test.toJUnitXML](#ow.test.toJUnitXML)
+* [ow.test.assert](#owtestassert)
+* [ow.test.getChannel](#owtestgetchannel)
+* [ow.test.reset](#owtestreset)
+* [ow.test.setMemoryProfile](#owtestsetmemoryprofile)
+* [ow.test.setOutput](#owtestsetoutput)
+* [ow.test.setShowStackTrace](#owtestsetshowstacktrace)
+* [ow.test.start](#owteststart)
+* [ow.test.stop](#owteststop)
+* [ow.test.test](#owtesttest)
+* [ow.test.testExternally](#owtesttestexternally)
+* [ow.test.toJUnitXML](#owtesttojunitxml)
 
 ----
 

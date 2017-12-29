@@ -1,18 +1,16 @@
-# http
-
-* [HTTP.exec](#HTTP.exec)
-* [HTTP.get](#HTTP.get)
-* [HTTP.getErrorResponse](#HTTP.getErrorResponse)
-* [HTTP.getResponse](#HTTP.getResponse)
-* [HTTP.http](#HTTP.http)
-* [HTTP.login](#HTTP.login)
-* [HTTP.response](#HTTP.response)
-* [HTTP.responseBytes](#HTTP.responseBytes)
-* [HTTP.responseCode](#HTTP.responseCode)
-* [HTTP.responseHeaders](#HTTP.responseHeaders)
-* [HTTP.responseStream](#HTTP.responseStream)
-* [HTTP.responseType](#HTTP.responseType)
-* [HTTP.wsConnect](#HTTP.wsConnect)
+* [HTTP.exec](#httpexec)
+* [HTTP.get](#httpget)
+* [HTTP.getErrorResponse](#httpgeterrorresponse)
+* [HTTP.getResponse](#httpgetresponse)
+* [HTTP.http](#httphttp)
+* [HTTP.login](#httplogin)
+* [HTTP.response](#httpresponse)
+* [HTTP.responseBytes](#httpresponsebytes)
+* [HTTP.responseCode](#httpresponsecode)
+* [HTTP.responseHeaders](#httpresponseheaders)
+* [HTTP.responseStream](#httpresponsestream)
+* [HTTP.responseType](#httpresponsetype)
+* [HTTP.wsConnect](#httpwsconnect)
 
 ----
 

@@ -1,15 +1,13 @@
-# csv
-
-* [CSV.CSV](#CSV.CSV)
-* [CSV.clear](#CSV.clear)
-* [CSV.csv](#CSV.csv)
-* [CSV.fromCSV](#CSV.fromCSV)
-* [CSV.readFile](#CSV.readFile)
-* [CSV.setSeparator](#CSV.setSeparator)
-* [CSV.setStringDelimiter](#CSV.setStringDelimiter)
-* [CSV.toCsv](#CSV.toCsv)
-* [CSV.w](#CSV.w)
-* [CSV.writeFile](#CSV.writeFile)
+* [CSV.CSV](#csvcsv)
+* [CSV.clear](#csvclear)
+* [CSV.csv](#csvcsv)
+* [CSV.fromCSV](#csvfromcsv)
+* [CSV.readFile](#csvreadfile)
+* [CSV.setSeparator](#csvsetseparator)
+* [CSV.setStringDelimiter](#csvsetstringdelimiter)
+* [CSV.toCsv](#csvtocsv)
+* [CSV.w](#csvw)
+* [CSV.writeFile](#csvwritefile)
 
 ----
 

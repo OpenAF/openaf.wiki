@@ -1,14 +1,12 @@
-# xml
-
-* [XML.XML](#XML.XML)
-* [XML.doc](#XML.doc)
-* [XML.find](#XML.find)
-* [XML.findAll](#XML.findAll)
-* [XML.from](#XML.from)
-* [XML.get](#XML.get)
-* [XML.toNativeXML](#XML.toNativeXML)
-* [XML.w](#XML.w)
-* [XML.x](#XML.x)
+* [XML.XML](#xmlxml)
+* [XML.doc](#xmldoc)
+* [XML.find](#xmlfind)
+* [XML.findAll](#xmlfindall)
+* [XML.from](#xmlfrom)
+* [XML.get](#xmlget)
+* [XML.toNativeXML](#xmltonativexml)
+* [XML.w](#xmlw)
+* [XML.x](#xmlx)
 
 ----
 

@@ -1,8 +1,6 @@
-# snmp
-
-* [SNMP.SNMP](#SNMP.SNMP)
-* [SNMP.get](#SNMP.get)
-* [SNMP.start](#SNMP.start)
+* [SNMP.SNMP](#snmpsnmp)
+* [SNMP.get](#snmpget)
+* [SNMP.start](#snmpstart)
 
 ----
 

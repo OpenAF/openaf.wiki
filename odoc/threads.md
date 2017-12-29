@@ -1,16 +1,14 @@
-# threads
-
-* [Threads.Threads](#Threads.Threads)
-* [Threads.addOpenAFShutdownHook](#Threads.addOpenAFShutdownHook)
-* [Threads.addThread](#Threads.addThread)
-* [Threads.getNumberOfCores](#Threads.getNumberOfCores)
-* [Threads.start](#Threads.start)
-* [Threads.startAtFixedRate](#Threads.startAtFixedRate)
-* [Threads.startNoWait](#Threads.startNoWait)
-* [Threads.startWithFixedRate](#Threads.startWithFixedRate)
-* [Threads.stop](#Threads.stop)
-* [Threads.sync](#Threads.sync)
-* [Threads.waitForThreads](#Threads.waitForThreads)
+* [Threads.Threads](#threadsthreads)
+* [Threads.addOpenAFShutdownHook](#threadsaddopenafshutdownhook)
+* [Threads.addThread](#threadsaddthread)
+* [Threads.getNumberOfCores](#threadsgetnumberofcores)
+* [Threads.start](#threadsstart)
+* [Threads.startAtFixedRate](#threadsstartatfixedrate)
+* [Threads.startNoWait](#threadsstartnowait)
+* [Threads.startWithFixedRate](#threadsstartwithfixedrate)
+* [Threads.stop](#threadsstop)
+* [Threads.sync](#threadssync)
+* [Threads.waitForThreads](#threadswaitforthreads)
 
 ----
 

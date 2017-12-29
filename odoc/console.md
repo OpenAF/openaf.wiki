@@ -1,12 +1,10 @@
-# console
-
-* [Console.console](#Console.console)
-* [Console.getConsoleReader](#Console.getConsoleReader)
-* [Console.readChar](#Console.readChar)
-* [Console.readCharB](#Console.readCharB)
-* [Console.readCharNB](#Console.readCharNB)
-* [Console.readLine](#Console.readLine)
-* [Console.readLinePrompt](#Console.readLinePrompt)
+* [Console.console](#consoleconsole)
+* [Console.getConsoleReader](#consolegetconsolereader)
+* [Console.readChar](#consolereadchar)
+* [Console.readCharB](#consolereadcharb)
+* [Console.readCharNB](#consolereadcharnb)
+* [Console.readLine](#consolereadline)
+* [Console.readLinePrompt](#consolereadlineprompt)
 
 ----
 

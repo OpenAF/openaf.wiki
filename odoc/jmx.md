@@ -1,9 +1,7 @@
-# jmx
-
-* [JMX.JMX](#JMX.JMX)
-* [JMX.attach2Local](#JMX.attach2Local)
-* [JMX.getLocals](#JMX.getLocals)
-* [JMX.getObject](#JMX.getObject)
+* [JMX.JMX](#jmxjmx)
+* [JMX.attach2Local](#jmxattach2local)
+* [JMX.getLocals](#jmxgetlocals)
+* [JMX.getObject](#jmxgetobject)
 
 ----
 

@@ -1,19 +1,17 @@
-# ow.ai
-
-* [ow.ai.network](#ow.ai.network)
-* [ow.ai.network.fromJson](#ow.ai.network.fromJson)
-* [ow.ai.network.get](#ow.ai.network.get)
-* [ow.ai.network.hopfield](#ow.ai.network.hopfield)
-* [ow.ai.network.liquid](#ow.ai.network.liquid)
-* [ow.ai.network.lstm](#ow.ai.network.lstm)
-* [ow.ai.network.perceptron](#ow.ai.network.perceptron)
-* [ow.ai.network.readFile](#ow.ai.network.readFile)
-* [ow.ai.network.toJson](#ow.ai.network.toJson)
-* [ow.ai.network.train](#ow.ai.network.train)
-* [ow.ai.network.writeFile](#ow.ai.network.writeFile)
-* [ow.ai.normalize.intArray](#ow.ai.normalize.intArray)
-* [ow.ai.normalize.scaleArray](#ow.ai.normalize.scaleArray)
-* [ow.ai.normalize.withSchema](#ow.ai.normalize.withSchema)
+* [ow.ai.network](#owainetwork)
+* [ow.ai.network.fromJson](#owainetworkfromjson)
+* [ow.ai.network.get](#owainetworkget)
+* [ow.ai.network.hopfield](#owainetworkhopfield)
+* [ow.ai.network.liquid](#owainetworkliquid)
+* [ow.ai.network.lstm](#owainetworklstm)
+* [ow.ai.network.perceptron](#owainetworkperceptron)
+* [ow.ai.network.readFile](#owainetworkreadfile)
+* [ow.ai.network.toJson](#owainetworktojson)
+* [ow.ai.network.train](#owainetworktrain)
+* [ow.ai.network.writeFile](#owainetworkwritefile)
+* [ow.ai.normalize.intArray](#owainormalizeintarray)
+* [ow.ai.normalize.scaleArray](#owainormalizescalearray)
+* [ow.ai.normalize.withSchema](#owainormalizewithschema)
 
 ----
 

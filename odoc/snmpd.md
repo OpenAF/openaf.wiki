@@ -1,10 +1,8 @@
-# snmpd
-
-* [SNMPD.addOID](#SNMPD.addOID)
-* [SNMPd.SNMPd](#SNMPd.SNMPd)
-* [SNMPd.setOID](#SNMPd.setOID)
-* [SNMPd.start](#SNMPd.start)
-* [SNMPd.stop](#SNMPd.stop)
+* [SNMPD.addOID](#snmpdaddoid)
+* [SNMPd.SNMPd](#snmpdsnmpd)
+* [SNMPd.setOID](#snmpdsetoid)
+* [SNMPd.start](#snmpdstart)
+* [SNMPd.stop](#snmpdstop)
 
 ----
 

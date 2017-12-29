@@ -1,10 +1,8 @@
-# jmxserver
-
-* [JMXServer.JMXServer](#JMXServer.JMXServer)
-* [JMXServer.addBean](#JMXServer.addBean)
-* [JMXServer.addObjectBean](#JMXServer.addObjectBean)
-* [JMXServer.start](#JMXServer.start)
-* [JMXServer.stop](#JMXServer.stop)
+* [JMXServer.JMXServer](#jmxserverjmxserver)
+* [JMXServer.addBean](#jmxserveraddbean)
+* [JMXServer.addObjectBean](#jmxserveraddobjectbean)
+* [JMXServer.start](#jmxserverstart)
+* [JMXServer.stop](#jmxserverstop)
 
 ----
 

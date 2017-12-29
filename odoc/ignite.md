@@ -1,11 +1,9 @@
-# ignite
-
-* [Ignite.Ignite](#Ignite.Ignite)
-* [Ignite.getConfiguration](#Ignite.getConfiguration)
-* [Ignite.getIgnite](#Ignite.getIgnite)
-* [Ignite.start](#Ignite.start)
-* [Ignite.stop](#Ignite.stop)
-* [Ignite.stopAll](#Ignite.stopAll)
+* [Ignite.Ignite](#igniteignite)
+* [Ignite.getConfiguration](#ignitegetconfiguration)
+* [Ignite.getIgnite](#ignitegetignite)
+* [Ignite.start](#ignitestart)
+* [Ignite.stop](#ignitestop)
+* [Ignite.stopAll](#ignitestopall)
 
 ----
 
