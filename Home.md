@@ -39,7 +39,7 @@ openaf --update
 
 ## Documentation
 
-* [All functions, objects, plugins and libraries](all)
+* [All functions, objects, plugins and libraries](documentation)
 * [oJob](oJob)
 * [OpenAF Channels](OpenAF-Channels)
 * [OpenAF oPromises](OpenAF-oPromise)
