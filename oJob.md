@@ -74,7 +74,7 @@ This job when included on a todo list will execute on a separate thread the job 
 
 | typeArgs entry | Type | Mandatory? | Description |
 |----------------|------|------------|-------------|
-| timeInterval | _number_ | _no_ |  _The time interval (defaults to 2 seconds if not defined) in milliseconds between each job execution periodic execution._ |
+| timeInterval | _number_ | _no_ |  _The time interval in milliseconds between each job execution periodic execution._ |
 | cron | _string_ | _no_ | _If defined, a minutes-based (e.g. * * * * *) or seconds-based (e.g. * * * * * *) cron-like expression to indicate if the job should run between. This cron expression will be checked for on the start of each timeInterval._ |
 | waitForFinish | _boolean_ | _no_ | _If defined and set to true the timeInterval is considered from the end of execution (even if bigger than the defined timeInterval). Thus preventing more than one concurrent execution to occur. If not defined or set to false the timeInterval is considered from the beginning of execution. So even if the first execution didn't end and second will start if the timeInterval has reach it's end._ |
 
