@@ -98,6 +98,33 @@ todo:
    - Say the time
 ````
 
+### subscribe
+
+This job type will execute whenever a set/setAll/unSet operation occurs in a channel (OpenAF channel subscriber). The job execution will have access to the operation, key(s) and value(s) affected.
+
+Example:
+
+````yaml
+jobs:
+   - name    : Print stuff
+     type    : subscribe
+     typeArgs:
+        chSubscribe: myChannel
+     exec    : |
+        sprint(args);
+        // args.ch - channel name
+        // args.op - operation (set/unset/setall)
+        // args.k - the key (set/unset) or key fields to use (setall)
+        // args.v - the value (set/unset) or array of values (setall)
+
+todo: 
+   - Print stuff
+````
+
+| typeArgs entry | Type | Mandatory? | Description |
+|----------------|------|------------|-------------|
+| chSubscribe | String | Yes | The channel name to subscribe for changes. |
+
 ### shutdown
 
 This is equivalent to single but it will only be triggered on the end of the oJob script or if a shutdown signal is received. It's ideal use is closing open connections, saving data before a crash, etc... It has no typeArgs available.
