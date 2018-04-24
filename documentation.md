@@ -1,4 +1,4 @@
-# Documentation index
+# Documentation index <a href="/"><img align="right" src="images/openaf_small.png"></a>
 
 ## Core objects
 

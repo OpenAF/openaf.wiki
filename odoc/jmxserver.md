@@ -12,7 +12,7 @@
 JMXServer.JMXServer(aJMXObjectName) : JMXServer
 ````
 
-Creates a new JMX server instance for a given default JMX object name (defaults to 'wedo.openaf:type=Values'.
+Creates a new JMX server instance for a given default JMX object name (defaults to 'com.openaf:type=Values'.
 
 ----
 

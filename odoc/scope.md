@@ -6,6 +6,7 @@
 * [$doWait](#dowait)
 * [$from ](#from)
 * [$stream](#stream)
+* [AF.encryptText](#afencrypttext)
 * [AF.fromYAML](#affromyaml)
 * [AF.toYAML](#aftoyaml)
 * [IO.readFileYAML](#ioreadfileyaml)
@@ -69,6 +70,7 @@
 * [isString](#isstring)
 * [isUnDef](#isundef)
 * [isUndefined](#isundefined)
+* [javaRegExp](#javaregexp)
 * [jsonParse](#jsonparse)
 * [listFilesRecursive](#listfilesrecursive)
 * [load](#load)
@@ -323,6 +325,16 @@ $stream
 ````
 
 Shortcut for the streamjs library for easy query and access to streams of data. To see all the available options please refer to https://github.com/winterbe/streamjs/blob/master/APIDOC.md.
+
+----
+
+## AF.encryptText
+
+````javascript
+AF.encryptText()
+````
+
+Interactevly asks to enter a text and then uses af.encrypt to print to stdout the result.
 
 ----
 
@@ -809,7 +821,7 @@ Copies the contents of a Java aInputStream to a Java aOutputStream. The two stre
 ioStreamRead(aStream, aFunction, aBufferSize, useNIO)
 ````
 
-Given a Java input or output stream helps to read strings by using aFunction with a string argument for each buffer size &nbsp;(default 1024 characters). Optionally you can provide a different aBufferSize (default: 1024) and/or also specify that &nbsp;Java NIO functionality should be used.
+Given a Java input or output stream helps to read strings by using aFunction with a string argument for each buffer size &nbsp;(default 1024 characters). Optionally you can provide a different aBufferSize (default: 1024) and/or also specify that &nbsp;Java NIO functionality should be used. If aFunction returns true the read operation stops.
 
 ----
 
@@ -819,7 +831,7 @@ Given a Java input or output stream helps to read strings by using aFunction wit
 ioStreamReadBytes(aStream, aFunction, aBufferSize, useNIO)
 ````
 
-Given a Java input or output stream helps to read an array of bytes by using aFunction with anArrayOfBytes argument for &nbsp;each buffer size (default 1024 characters). Optionally you can provide a different aBufferSize (default: 1024) and/or &nbsp;also specify that Java NIO functionality should be used.
+Given a Java input or output stream helps to read an array of bytes by using aFunction with anArrayOfBytes argument for &nbsp;each buffer size (default 1024 characters). Optionally you can provide a different aBufferSize (default: 1024) and/or &nbsp;also specify that Java NIO functionality should be used. If aFunction returns true the read operation stops.
 
 ----
 
@@ -829,7 +841,7 @@ Given a Java input or output stream helps to read an array of bytes by using aFu
 ioStreamReadLines(aStream, aFunctionPerLine, aSeparator, useNIO)
 ````
 
-Given aStream will read the entire buffer and call aFunctionPerLine(withALine) per each \n found. Aditionally you can specify a different aSeparator for each line other than "\n".
+Given aStream will read the entire buffer and call aFunctionPerLine(withALine) per each \n found. Aditionally you can specify a different aSeparator for each line other than "\n". If aFunctionPerLine returns true the read operation stops.
 
 ----
 
@@ -960,6 +972,16 @@ isUndefined(aObject) : boolean
 ````
 
 Returns true if the provided aObject is undefined as a javascript variable. It will return false otherwise. (see also isDefined)
+
+----
+
+## javaRegExp
+
+````javascript
+javaRegExp(text).test(regExp, mods) : boolean
+````
+
+Mimics, using Java, the javascript RegExp test function. Supported mods are "g", "m" and "i" or the java integer composed &nbsp;mods. Returns the corresponding boolean value.
 
 ----
 
@@ -1507,7 +1529,7 @@ Tries to terminate a process with aPidNumber. If successful it will return true 
 plugin(aPlugin)
 ````
 
-Provides a shortcut for the af.plugin function. It also provides a shortcut for plugins with the java package "wedo.openaf.plugins" (e.g. af.plugin("wedo.openaf.plugins.HTTP") is the same as plugin("HTTP")).
+Provides a shortcut for the af.plugin function. It also provides a shortcut for plugins with the java package "openaf.plugins" (e.g. af.plugin("openaf.plugins.HTTP") is the same as plugin("HTTP")).
 
 ----
 
@@ -1574,10 +1596,10 @@ Prints the aStr to the stderr (without adding a new line on the end) (example: p
 ## printTable
 
 ````javascript
-printTable(anArrayOfEntries, aWidthLimit, displayCount, useAnsi) : String
+printTable(anArrayOfEntries, aWidthLimit, displayCount, useAnsi, colorMap) : String
 ````
 
-Returns a ASCII table representation of anArrayOfEntries where each entry is a Map with the same keys. Optionally you can specify aWidthLimit and useAnsi. If you want to include a count of rows just use displayCount = true.
+Returns a ASCII table representation of anArrayOfEntries where each entry is a Map with the same keys. Optionally you can specify aWidthLimit and useAnsi. If you want to include a count of rows just use displayCount = true. If useAnsy = true you can provide a colorMap with colors for lines (default bold) and values (default CYAN).
 
 ----
 

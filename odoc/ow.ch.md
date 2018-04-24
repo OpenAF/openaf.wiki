@@ -36,6 +36,9 @@
 * [ow.ch.utils.getLogFilePerDate](#owchutilsgetlogfileperdate)
 * [ow.ch.utils.getLogStashSubscriber](#owchutilsgetlogstashsubscriber)
 * [ow.ch.utils.getMirrorSubscriber](#owchutilsgetmirrorsubscriber)
+* [ow.ch.utils.mvs.list](#owchutilsmvslist)
+* [ow.ch.utils.mvs.remove](#owchutilsmvsremove)
+* [ow.ch.utils.mvs.rename](#owchutilsmvsrename)
 * [ow.ch.utils.setLogToFile](#owchutilssetlogtofile)
 * [ow.ch.waitForJobs](#owchwaitforjobs)
 
@@ -469,10 +472,10 @@ Returns a function to be used to generate a log file in aLogFolder path. If the 
 ## ow.ch.utils.getLogStashSubscriber
 
 ````javascript
-ow.ch.utils.getLogStashSubscriber(aTargetCh, aType, aHost, aErrorFunc, shouldHK) : Function
+ow.ch.utils.getLogStashSubscriber(aTargetCh, aType, aHost, aErrorFunc, shouldHK, stampMap) : Function
 ````
 
-Returns a channel subscriber function that will transform changes to a log channel (see startLog and the __log channel) and will replicate them in aTargetCh (this means expecting the value to have a 'd': date; 'm': message and 't' as the level/type). The value set on aTargetCh will follow the LogStash format setting type to aType and host to aHost. The id and key will be set &nbsp;to a sha1 hash of the stringify version of the value being set. In case of error aErrorFunc will be invoked providing the exception as an argument. You can also indicate if you want to house keep the original channel to save the script's memory.
+Returns a channel subscriber function that will transform changes to a log channel (see startLog and the __log channel) and will replicate them in aTargetCh (this means expecting the value to have a 'd': date; 'm': message and 't' as the level/type). The value set on aTargetCh will follow the LogStash format setting type to aType and host to aHost. The id and key will be set &nbsp;to a sha1 hash of the stringify version of the value being set. In case of error aErrorFunc will be invoked providing the exception as an argument. You can also indicate if you want to house keep the original channel to save the script's memory and a stampMap to force entries on all maps sent.
 
 ----
 
@@ -483,6 +486,36 @@ ow.ch.utils.getMirrorSubscriber(aTargetCh, aFunc) : Function
 ````
 
 Returns a channel subscriber function that will mirror any changes to aTargetCh if aFunc returns true when invoked with the key being changed.
+
+----
+
+## ow.ch.utils.mvs.list
+
+````javascript
+ow.ch.utils.mvs.list(aMVSFile) : Array
+````
+
+Returns a list of names of maps in the corresponding aMVSFile.
+
+----
+
+## ow.ch.utils.mvs.remove
+
+````javascript
+ow.ch.utils.mvs.remove(aMVSFile, aMapToRemove)
+````
+
+Removes aMapToRemove on the provided aMVSFile.
+
+----
+
+## ow.ch.utils.mvs.rename
+
+````javascript
+ow.ch.utils.mvs.rename(aMVSFile, anOriginalMap, aDestinationMap)
+````
+
+Renames anOriginalMap by aDestinationMap on the provided aMVSFile.
 
 ----
 

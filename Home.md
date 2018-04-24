@@ -1,4 +1,4 @@
-# OpenAF
+# OpenAF <a href="/"><img align="right" src="images/openaf_small.png"></a>
 
 ## Download
 

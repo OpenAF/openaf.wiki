@@ -16,6 +16,7 @@
 * [HTTPd.replyOKJSON](#httpdreplyokjson)
 * [HTTPd.replyOKText](#httpdreplyoktext)
 * [HTTPd.replyOKXML](#httpdreplyokxml)
+* [HTTPd.replyStream](#httpdreplystream)
 * [HTTPd.setDefault](#httpdsetdefault)
 * [HTTPd.setSession](#httpdsetsession)
 * [HTTPd.stop](#httpdstop)
@@ -242,6 +243,16 @@ HTTPd.replyOKXML(data) : Object
 ````
 
 Builds a response object suitable to provide a reply to a HTTP request for a function used with the HTTPServer.add method. It will return a XML mimetype with the provided data (in string format) and a HTTP code of OK.
+
+----
+
+## HTTPd.replyStream
+
+````javascript
+HTTPd.replyStream(stream, aMimetype, aHTTPCode, aMapOfHeaders) : Object
+````
+
+Builds a response object suitable to provide a reply to a HTTP request for a function used with the HTTPServer.add method. It will return aMimetype (string representation) with the provided input stream, the aHTTPCode and the map of extra HTTP headers.
 
 ----
 

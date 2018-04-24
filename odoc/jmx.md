@@ -46,10 +46,10 @@ Returns a Locals map with an id and name of each Java process detected locally. 
 JMX.getObject(aObjName) : Object
 ````
 
-Obtains a bean aObject (e.g. aObjName = "wedo.openaf:type=Values").<br/>
+Obtains a bean aObject (e.g. aObjName = "com.openaf:type=Values").<br/>
 Example:<br/>
 <br/>
-jmx.getObject("wedo.openaf:type=Values");<br/>
+jmx.getObject("com.openaf:type=Values");<br/>
 <br/>
 
 

@@ -1,4 +1,4 @@
-# oPromise
+# oPromise <a href="/"><img align="right" src="images/openaf_small.png"></a>
 
 ## Introduction
 

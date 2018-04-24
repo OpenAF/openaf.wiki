@@ -31,10 +31,10 @@
 ## SSH.SSH
 
 ````javascript
-SSH.SSH(aHost, aPort, aLogin, aPass, anIdentificationKey, withCompression) : SSH
+SSH.SSH(aHost, aPort, aLogin, aPass, anIdentificationKey, withCompression, aTimeout) : SSH
 ````
 
-Creates an instance of a SSH client (and connects) given a host, port, login username, password and, &nbsp;optionally a identity file path and the indication of use of compression.
+Creates an instance of a SSH client (and connects) given a host, port, login username, password and, &nbsp;optionally a identity file path and the indication of use of compression. Alternatively you can provide &nbsp;just a simple url where aHost = ssh://user:pass@host:port/identificationKey?timeout=1234&compression=true.
 
 ----
 

@@ -2,7 +2,17 @@
 * [ow.server.auth.check](#owserverauthcheck)
 * [ow.server.auth.del](#owserverauthdel)
 * [ow.server.auth.dump](#owserverauthdump)
+* [ow.server.auth.dumpEncrypt](#owserverauthdumpencrypt)
+* [ow.server.auth.getExtra](#owserverauthgetextra)
 * [ow.server.auth.initialize](#owserverauthinitialize)
+* [ow.server.auth.is2FA](#owserverauthis2fa)
+* [ow.server.auth.isLocked](#owserverauthislocked)
+* [ow.server.auth.loadFile](#owserverauthloadfile)
+* [ow.server.auth.saveFile](#owserverauthsavefile)
+* [ow.server.auth.setCustomFunction](#owserverauthsetcustomfunction)
+* [ow.server.auth.setExtra](#owserverauthsetextra)
+* [ow.server.auth.setLockTimeout](#owserverauthsetlocktimeout)
+* [ow.server.auth.setTriesToLock](#owserverauthsettriestolock)
 * [ow.server.checkIn](#owservercheckin)
 * [ow.server.daemon](#owserverdaemon)
 * [ow.server.getPid](#owservergetpid)
@@ -12,9 +22,12 @@
 * [ow.server.httpd.getFromOpenAF](#owserverhttpdgetfromopenaf)
 * [ow.server.httpd.getFromZip](#owserverhttpdgetfromzip)
 * [ow.server.httpd.getMimeType](#owserverhttpdgetmimetype)
-* [ow.server.httpd.mapRouteWithLibs](#owserverhttpdmaproutewithlibs)
+* [ow.server.httpd.mapRoutesWithLibs](#owserverhttpdmaprouteswithlibs)
+* [ow.server.httpd.mapWithExistingRoutes](#owserverhttpdmapwithexistingroutes)
 * [ow.server.httpd.replyFile](#owserverhttpdreplyfile)
+* [ow.server.httpd.replyFileMD](#owserverhttpdreplyfilemd)
 * [ow.server.httpd.replyRedirect](#owserverhttpdreplyredirect)
+* [ow.server.httpd.resetRoutes](#owserverhttpdresetroutes)
 * [ow.server.httpd.route](#owserverhttpdroute)
 * [ow.server.httpd.start](#owserverhttpdstart)
 * [ow.server.httpd.stop](#owserverhttpdstop)
@@ -37,6 +50,13 @@
 * [ow.server.rest.reply](#owserverrestreply)
 * [ow.server.rest.replyData](#owserverrestreplydata)
 * [ow.server.rest.writeIndexes](#owserverrestwriteindexes)
+* [ow.server.scheduler.addEntry](#owserverscheduleraddentry)
+* [ow.server.scheduler.modifyEntry](#owserverschedulermodifyentry)
+* [ow.server.scheduler.nextUUID](#owserverschedulernextuuid)
+* [ow.server.scheduler.resetSchThread](#owserverschedulerresetschthread)
+* [ow.server.scheduler.scheduler](#owserverschedulerscheduler)
+* [ow.server.scheduler.stop](#owserverschedulerstop)
+* [ow.server.scheduler.timeUntilNext](#owserverschedulertimeuntilnext)
 * [ow.server.simpleCheckIn](#owserversimplecheckin)
 
 ----
@@ -44,10 +64,10 @@
 ## ow.server.auth.add
 
 ````javascript
-ow.server.auth.add(aUser, aPass)
+ow.server.auth.add(aUser, aPass, aKey)
 ````
 
-Adds the aUser and aPass to the current authentication list.
+Adds the aUser and aPass to the current authentication list. Optionally a 2FA aKey.
 
 ----
 
@@ -57,7 +77,7 @@ Adds the aUser and aPass to the current authentication list.
 ow.server.auth.check(aUser, aPass) : boolean
 ````
 
-Checks if the aUser and aPass provided are authenticated with the current internal list (returns true) or not (returns false).
+Checks if the aUser and aPass provided are authenticated with the current internal list (returns true) or not (returns false). If a 2FA authentication was provided the token should be suffix to the password.
 
 ----
 
@@ -81,13 +101,113 @@ Dumps the current authentication list into a Map.
 
 ----
 
+## ow.server.auth.dumpEncrypt
+
+````javascript
+ow.server.auth.dumpEncrypt(aKey) : Map
+````
+
+Dumps the current authentication list into an encrypted string (optionally using an encryption aKey).
+
+----
+
+## ow.server.auth.getExtra
+
+````javascript
+ow.server.auth.getExtra(aUser) : Object
+````
+
+Gets the extra object associated with aUser (previously set with ow.server.auth.setExtra).
+
+----
+
 ## ow.server.auth.initialize
 
 ````javascript
-ow.server.auth.initialize(aPreviousDumpMap)
+ow.server.auth.initialize(aPreviousDumpMap, aKey, aCustomFunc)
 ````
 
-Initializes with a previous dump from ow.server.auth.dump.
+Initializes with a previous dump from ow.server.auth.dump or ow.server.auth.dumpEncrypt (including an optional aKey if used). Optionally aCustomFunc can be provided as a custom authentication function that receives the provided user and password and should return true if authenticated or false otherwise.
+
+----
+
+## ow.server.auth.is2FA
+
+````javascript
+ow.server.auth.is2FA(aUser) : boolean
+````
+
+Returns true if aUser has 2FA authentication, false otherwise.
+
+----
+
+## ow.server.auth.isLocked
+
+````javascript
+ow.server.auth.isLocked(aUser) : boolean
+````
+
+For a given aUser returns if the user is currently considered as lock or not.
+
+----
+
+## ow.server.auth.loadFile
+
+````javascript
+ow.server.auth.loadFile(aFile, aKey)
+````
+
+Loads aFile (previously saved with ow.server.auth.saveFile), optionally providing aKey, (re)initializing &nbsp;the current authentication information.
+
+----
+
+## ow.server.auth.saveFile
+
+````javascript
+ow.server.auth.saveFile(aFile, aKey)
+````
+
+Saves into aFile, optionally providing aKey, the current authentication information. You can use ow.server.auth.loadFile later to reload this info.
+
+----
+
+## ow.server.auth.setCustomFunction
+
+````javascript
+ow.server.auth.setCustomFunction(aCustomFunction)
+````
+
+Sets a custom authentication function that receives the provided user and password and should return true if authenticated or false otherwise.
+
+----
+
+## ow.server.auth.setExtra
+
+````javascript
+ow.server.auth.setExtra(aUser, aX)
+````
+
+Sets an extra object (aX) to be associated with aUser (for example, the correspondings permissions). You can later retrieve this extra object with ow.server.auth.getExtra.
+
+----
+
+## ow.server.auth.setLockTimeout
+
+````javascript
+ow.server.auth.setLockTimeout(aTimeout)
+````
+
+Set the current lock timeout in seconds. Defaults to 15 minutes.
+
+----
+
+## ow.server.auth.setTriesToLock
+
+````javascript
+ow.server.auth.setTriesToLock(numberOfTries)
+````
+
+Set the current number of wrong tries until a user is locked. Defaults to 3.
 
 ----
 
@@ -163,7 +283,7 @@ Adds a new aMimeType for the corresponding anExtension.
 ## ow.server.httpd.authBasic
 
 ````javascript
-ow.server.httpd.authBasic(aRealm. aHTTPd, aReq, aAuthFunc, aReplyFunc, aUnAuthFunc) : Map
+ow.server.httpd.authBasic(aRealm, aHTTPd, aReq, aAuthFunc, aReplyFunc, aUnAuthFunc) : Map
 ````
 
 Wraps a httpd reply with basic HTTP authentication for the provided aRealm on the aHTTPd server. The aReq request map should be provided along with aAuthFunc (that receives the user and password and should return true of false if authentication is successful). If authentication is successful aReplyFunc will be executed receiving aHTTPd and aReq. Otherwise an optional aUnAuthFunc will be executed also receiving aHTTPd and aReq. Example:<br/>
@@ -223,13 +343,23 @@ Tries to determine the mime type of aFilename and returns it. If not determined 
 
 ----
 
-## ow.server.httpd.mapRouteWithLibs
+## ow.server.httpd.mapRoutesWithLibs
 
 ````javascript
-ow.server.httpd.mapRouteWithLibs(aHTTPd, aMapOfRoutes) : Map
+ow.server.httpd.mapRoutesWithLibs(aHTTPd, aMapOfRoutes) : Map
 ````
 
 Helper to use with ow.server.httpd.route to automatically add routes for JQuery, Backbone, Handlebars, jLinq and Underscore from the openaf.jar.
+
+----
+
+## ow.server.httpd.mapWithExistingRoutes
+
+````javascript
+ow.server.httpd.mapWithExistingRoutes(aHTTPd, aMapOfRoutes) : Map
+````
+
+Builds a map of routes taking into account the already defined routes for aHTTPd thus effectively letting add new routes.
 
 ----
 
@@ -255,6 +385,28 @@ function(req) {<br/>
 
 ----
 
+## ow.server.httpd.replyFileMD
+
+````javascript
+ow.server.httpd.replyFileMD(aHTTPd, aBaseFilePath, aBaseURI, aURI, notFoundFunction, documentRootArray) : Map
+````
+
+Provides a helper aHTTPd reply that will enable the parsing markdown file-based sites, from aBaseFilePath, given aURI part of &nbsp;aBaseURI. Optionally you can also provide a notFoundFunction and an array of file strings (documentRootArraY) to replace as documentRoot. Example:<br/>
+<br/>
+ow.server.httpd.route((hs, ow.server.httpd.mapRoutesWithLibs(hs, {)<br/>
+ &nbsp; "/stuff/to/server": function(req) {<br/>
+ &nbsp; &nbsp; &nbsp;return ow.server.httpd.replyFileMD(hs, "/some/path/to/serve/files", "/stuff/to/server", req.uri);<br/>
+ &nbsp; }<br/>
+},<br/>
+function(req) {<br/>
+ &nbsp; return hs.replyOKText("nothing here...");<br/>
+}<br/>
+);<br/>
+<br/>
+
+
+----
+
 ## ow.server.httpd.replyRedirect
 
 ````javascript
@@ -262,6 +414,16 @@ ow.server.httpd.replyRedirect(aHTTPd, newLocation) : Map
 ````
 
 Provides a helper aHTTPd reply that will redirect the request to the newLocation provided (HTTP code 303).
+
+----
+
+## ow.server.httpd.resetRoutes
+
+````javascript
+ow.server.httpd.resetRoutes(aHTTPd)
+````
+
+Given aHTTPd it will reset all internal mapped routes to a reply HTTP code 401 to everything.
 
 ----
 
@@ -320,8 +482,8 @@ ow.server.jmx.call(aJMXObject, objName, aOperation, param1, ...) : value
 Invokes aOperation on the object objName using aJMXObject connected to a server using ow.server.jmx.serverExec. Optionally you can provide extra arguments to be passed to the jmx remote operation. Example (based on ow.server.jmx.serverExec):<br/>
 <br/>
 var jmx = ow.loadServer().jmx.localConnect("12345");<br/>
-ow.server.jmx.call(jmx, "wedo.openaf:type=server", "increment"); // 1<br/>
-ow.server.jmx.call(jmx, "wedo.openaf:type=server", "resetTo", 10); // 10
+ow.server.jmx.call(jmx, "com.openaf:type=server", "increment"); // 1<br/>
+ow.server.jmx.call(jmx, "com.openaf:type=server", "resetTo", 10); // 10
 
 ----
 
@@ -354,7 +516,7 @@ ow.server.jmx.serverExec(aParamsArray, aFunction)
 Helper function to be used with JMXServers. Receives aParamsArray passed on the JMX bean operations handling function and will call aFunction passing the parameters as arguments and converting the returned result into a JSON string to be transmitted to the calling JMX client. Example:<br/>
 <br/>
 plugin("JMX");<br/>
-var jmxs = new JMXServer("wedo.openaf:type=server");<br/>
+var jmxs = new JMXServer("com.openaf:type=server");<br/>
 jmxs.start();<br/>
 <br/>
 var c = 0;<br/>
@@ -514,10 +676,10 @@ Given aBaseURI and aHTTPRequest will parse and determine the implicit REST API i
 ## ow.server.rest.reply
 
 ````javascript
-ow.server.rest.reply(aBaseURI, aRequest, aCreateFunc, aGetFunc, aSetFunc, aRemoveFunc) : RequestReply
+ow.server.rest.reply(aBaseURI, aRequest, aCreateFunc, aGetFunc, aSetFunc, aRemoveFunc, returnWithParams) : RequestReply
 ````
 
-Provides a REST compliant HTTPServer request replier given a aBaseURI, aRequest, aCreateFunc, aGetFunc, aSetFunc and aRemoveFunc. Each function will receive a map with the provided indexes from the request.<br/>
+Provides a REST compliant HTTPServer request replier given a aBaseURI, aRequest, aCreateFunc, aGetFunc, aSetFunc and aRemoveFunc. Each function will receive a map with the provided indexes from the request. Optionally you can &nbsp;specify with returnWithParams = true that each function will not return just the data map but a composed map with: data (the actual json of data), status (the HTTP code to return) and mimetype.<br/>
 <br/>
 var hs = ow.loadServer().httpd.start(8080);<br/>
 ow.server.httpd.route(hs, ow.server.httpd.mapRoutesWithLibs(hs, {<br/>
@@ -557,6 +719,76 @@ ow.server.rest.writeIndexes(aPropsMap) : String
 ````
 
 Given a map of REST API indexes (aPropsMap) will return a corresponding URI. Note: just a shortcut for ow.obj.rest.writeIndexes.
+
+----
+
+## ow.server.scheduler.addEntry
+
+````javascript
+ow.server.scheduler.addEntry(aCronExpr, aFunction, waitForFinish) : String
+````
+
+Adds a new scheduler entry with a given aCronExpr"ession" that will trigger the scheduled execution of aFunction. If waitForFinish = true it will not execute until the previous execution has finished. Returns an UUID that can be used with the function modifyEntry later, if needed.
+
+----
+
+## ow.server.scheduler.modifyEntry
+
+````javascript
+ow.server.scheduler.modifyEntry(aUUID, aCronExpr, aFunction, waitForFinish) : String
+````
+
+Changes an existing scheduler entry (aUUID) with a given aCronExpr"ession" that will trigger the scheduled execution of aFunction. If waitForFinish = true it will not execute until the previous execution has finished.
+
+----
+
+## ow.server.scheduler.nextUUID
+
+````javascript
+ow.server.scheduler.nextUUID() : String
+````
+
+Returns the uuid of the next entry that will be executed.
+
+----
+
+## ow.server.scheduler.resetSchThread
+
+````javascript
+ow.server.scheduler.resetSchThread(aErrFunction)
+````
+
+Resets the current scheduler thread pool adding a loop cached thread that will sleep until the next execution is due. When it executes it will add a new cached thread to execute the scheduled entry by executing the entry function provided, as argument, it's uuid.
+
+----
+
+## ow.server.scheduler.scheduler
+
+````javascript
+ow.server.scheduler.scheduler()
+````
+
+Creates a new instance of a cron based scheduler with its own thread pool.
+
+----
+
+## ow.server.scheduler.stop
+
+````javascript
+ow.server.scheduler.stop()
+````
+
+Attempts to force stop the current scheduler thread pool.
+
+----
+
+## ow.server.scheduler.timeUntilNext
+
+````javascript
+ow.server.scheduler.timeUntilNext() : Number
+````
+
+Returns the number of ms until the next scheduled execution.
 
 ----
 

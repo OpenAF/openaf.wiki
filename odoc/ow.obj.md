@@ -15,6 +15,7 @@
 * [ow.obj.fromJson](#owobjfromjson)
 * [ow.obj.fromObj2Array](#owobjfromobj2array)
 * [ow.obj.fromOrderedObj2Array](#owobjfromorderedobj2array)
+* [ow.obj.fuzzySearch](#owobjfuzzysearch)
 * [ow.obj.getPath](#owobjgetpath)
 * [ow.obj.pmSchema.applySchema](#owobjpmschemaapplyschema)
 * [ow.obj.pmSchema.getSchema](#owobjpmschemagetschema)
@@ -318,6 +319,21 @@ Converts a provided aMap into an array where each element will be composed from 
 
 ----
 
+## ow.obj.fuzzySearch
+
+````javascript
+ow.obj.fuzzySearch(anArrayOfKeys, anArrayOfObjects, searchString, fuseOptions) : Array
+````
+
+Given anArrayOfObjects (similar objects) will fuzzy search the searchString on the values for the keys in anArrayOfKeys. Returns an array of the most probable objects to match the searchString (you can use fuseOptions = { shouldSort: true } to &nbsp;ensure that the array is ordered by score). It uses the FuseJS library internally so fuseOptions can be used to add more options (check more in http://fusejs.io/).<br/>
+<br/>
+For example:<br/>
+ &nbsp; ow.obj.fuzzySearch(["n"], [{n: "World War I"}, {n: "World War II"}, {n: "Name a war"}, {n: "Name some war"}], "world");<br/>
+<br/>
+
+
+----
+
 ## ow.obj.getPath
 
 ````javascript
@@ -419,10 +435,10 @@ Adds aObject to the current pool. Optionally you can indicate if it should be ad
 ## ow.obj.pool.checkIn
 
 ````javascript
-ow.obj.pool.checkIn(aObject, shouldDestroy)
+ow.obj.pool.checkIn(aObject, shouldKeep)
 ````
 
-Returns the aObject instance back to the pool removing the mark that is in use. If shouldDestroy = true the object instance will be removed from the pool (trying to call the closeFunction and ignoring any exception).
+Returns the aObject instance back to the pool removing the mark that is in use. If shouldKeep = false the object instance will be removed from the pool (trying to call the closeFunction and ignoring any exception).
 
 ----
 
@@ -589,10 +605,10 @@ Executes aFunction providing, as an argument, an object instance from the pool (
 ## ow.obj.rest.create
 
 ````javascript
-ow.obj.rest.create(aBaseURI, aIndexMap, aDataRowMap, aLoginOrFunction, aPassword, aTimeout, aRequestMap) : String
+ow.obj.rest.create(aBaseURI, aIndexMap, aDataRowMap, aLoginOrFunction, aPassword, aTimeout, aRequestMap, urlEncode) : String
 ````
 
-Tries to create a new aDataRowMap entry, identified by aIndexMap, on the REST aBaseURI service returning the reply as a string (uses the HTTP POST method). Optionally you can provide aLogin, aPassword and/or aTimeout for the REST request or use a function (aLoginOrFunction) that receives the HTTP object.
+Tries to create a new aDataRowMap entry, identified by aIndexMap, on the REST aBaseURI service returning the reply as a string (uses the HTTP POST method). Optionally you can provide aLogin, aPassword and/or aTimeout for the REST request or use a function (aLoginOrFunction) that receives the HTTP object. If urlEncode=true the aDataRowMap will be converted into x-www-form-urlencoded instead of JSON.
 
 ----
 
@@ -619,10 +635,10 @@ Tries to obtain aIndexMap from the REST aBaseURI service returning as a string (
 ## ow.obj.rest.jsonCreate
 
 ````javascript
-ow.obj.rest.jsonCreate(aBaseURI, aIndexMap, aDataRowMap, aLoginOrFunction, aPassword, aTimeout, aRequestMap) : Map
+ow.obj.rest.jsonCreate(aBaseURI, aIndexMap, aDataRowMap, aLoginOrFunction, aPassword, aTimeout, aRequestMap, urlEncode) : Map
 ````
 
-Tries to create a new aDataRowMap entry, identified by aIndexMap, on the REST aBaseURI service returning the reply as a map (uses the HTTP POST method). Optionally you can provide aLogin, aPassword and/or aTimeout for the REST request or use a function (aLoginOrFunction) that receives the HTTP object.
+Tries to create a new aDataRowMap entry, identified by aIndexMap, on the REST aBaseURI service returning the reply as a map (uses the HTTP POST method). Optionally you can provide aLogin, aPassword and/or aTimeout for the REST request or use a function (aLoginOrFunction) that receives the HTTP object. &nbsp;If urlEncode=true the aDataRowMap will be converted into x-www-form-urlencoded instead of JSON.
 
 ----
 
@@ -649,10 +665,10 @@ Tries to remove aIndexMap entry from the REST aBaseURI service returning the rep
 ## ow.obj.rest.jsonSet
 
 ````javascript
-ow.obj.rest.jsonSet(aBaseURI, aIndexMap, aDataRowMap, aLoginOrFunction, aPassword, aTimeout) : Map
+ow.obj.rest.jsonSet(aBaseURI, aIndexMap, aDataRowMap, aLoginOrFunction, aPassword, aTimeout, urlEncode) : Map
 ````
 
-Tries to set aDataRowMap entry, identified by aIndexMap, on the REST aBaseURI service returning the reply as a map (uses the HTTP PUT method). Optionally you can provide aLogin, aPassword and/or aTimeout for the REST request or use a function (aLoginOrFunction) that receives the HTTP object.
+Tries to set aDataRowMap entry, identified by aIndexMap, on the REST aBaseURI service returning the reply as a map (uses the HTTP PUT method). Optionally you can provide aLogin, aPassword and/or aTimeout for the REST request or use a function (aLoginOrFunction) that receives the HTTP object. If urlEncode=true the aDataRowMap will be converted into x-www-form-urlencoded instead of JSON.
 
 ----
 
@@ -669,10 +685,10 @@ Tries to remove aIndexMap entry from the REST aBaseURI service returning the rep
 ## ow.obj.rest.set
 
 ````javascript
-ow.obj.rest.set(aBaseURI, aIndexMap, aDataRowMap, aLoginOrFunction, aPassword, aTimeout) : String
+ow.obj.rest.set(aBaseURI, aIndexMap, aDataRowMap, aLoginOrFunction, aPassword, aTimeout, urlEncode) : String
 ````
 
-Tries to set aDataRowMap entry, identified by aIndexMap, on the REST aBaseURI service returning the reply as a string (uses the HTTP PUT method). Optionally you can provide aLogin, aPassword and/or aTimeout for the REST request or use a function (aLoginOrFunction) that receives the HTTP object.
+Tries to set aDataRowMap entry, identified by aIndexMap, on the REST aBaseURI service returning the reply as a string (uses the HTTP PUT method). Optionally you can provide aLogin, aPassword and/or aTimeout for the REST request or use a function (aLoginOrFunction) that receives the HTTP object. If urlEncode=true the aDataRowMap will be converted into x-www-form-urlencoded instead of JSON.
 
 ----
 

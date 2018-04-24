@@ -2,6 +2,7 @@
 * [ow.template.addFormatHelpers](#owtemplateaddformathelpers)
 * [ow.template.addHelper](#owtemplateaddhelper)
 * [ow.template.addHelpers](#owtemplateaddhelpers)
+* [ow.template.addInLineCSS2HTML](#owtemplateaddinlinecss2html)
 * [ow.template.addPartial](#owtemplateaddpartial)
 * [ow.template.compile](#owtemplatecompile)
 * [ow.template.delHelper](#owtemplatedelhelper)
@@ -58,6 +59,16 @@ ow.template.addHelpers(aPrefix, aObject)
 
 Registers all aObject functions as helpers. These helpers identifier will be composed by aPrefix + Name of the each function. <br/>
 (available after ow.loadTemplate())
+
+----
+
+## ow.template.addInLineCSS2HTML
+
+````javascript
+ow.template.addInLineCSS2HTML(aHTML, aCustomCSSMap) : String
+````
+
+Given aHTML (usually the result of parseMD2HTML) applies a custom inline css (aCustomCSSMap) usually useful to send HTML to &nbsp;email clients. This custom map should be composed of a html tag entity tag (e.g. "p") and, as value, the css style to apply (e.g. "color: red;"). The map will be applied to all html entities on aHTML. If aCustomCSSMap is not provided a default one (suited for markdown html) will be applied.
 
 ----
 

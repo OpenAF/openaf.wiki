@@ -1,4 +1,4 @@
-# Introducing Channels
+# OpenAF Channels <a href="/"><img align="right" src="images/openaf_small.png"></a>
 
 ## What are channels?
 

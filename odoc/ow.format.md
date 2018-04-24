@@ -1,6 +1,10 @@
 * [ow.format.addNumberSeparator](#owformataddnumberseparator)
 * [ow.format.cron.isCronMatch](#owformatcroniscronmatch)
+* [ow.format.cron.nextScheduled](#owformatcronnextscheduled)
 * [ow.format.cron.parse](#owformatcronparse)
+* [ow.format.cron.prevScheduled](#owformatcronprevscheduled)
+* [ow.format.cron.sleepUntilNext](#owformatcronsleepuntilnext)
+* [ow.format.cron.timeUntilNext](#owformatcrontimeuntilnext)
 * [ow.format.dateDiff.inDays](#owformatdatediffindays)
 * [ow.format.dateDiff.inHours](#owformatdatediffinhours)
 * [ow.format.dateDiff.inMinutes](#owformatdatediffinminutes)
@@ -73,6 +77,16 @@ Returns trues if the provided aDate is a match for the provided aCronExpression.
 
 ----
 
+## ow.format.cron.nextScheduled
+
+````javascript
+ow.format.cron.nextScheduled(expr, count, start, end) : Date
+````
+
+Given a cron expr returns the next Date object when it will occur. If count > 1 it will provide an array of Dates with the next n Dates. If start and end Date are defined they will limit the range on which to provide dates.
+
+----
+
 ## ow.format.cron.parse
 
 ````javascript
@@ -93,6 +107,36 @@ Example:<br/>
 ow.format.cron.parse("0 5 * * *"); // 5am<br/>
 <br/>
 
+
+----
+
+## ow.format.cron.prevScheduled
+
+````javascript
+ow.format.cron.prevScheduled(expr, count, start, end) : Date
+````
+
+Given a cron expr returns the previous Date object when it will occur. If count > 1 it will provide an array of Dates with the previous n Dates. If start and end Date are defined they will limit the range on which to provide dates.
+
+----
+
+## ow.format.cron.sleepUntilNext
+
+````javascript
+ow.format.cron.sleepUntilNext(expr)
+````
+
+Sleeps until the cron expr is expected to be true.
+
+----
+
+## ow.format.cron.timeUntilNext
+
+````javascript
+ow.format.cron.timeUntilNext(expr) : Number
+````
+
+Returns a number of ms until the cron expr is expected to be true.
 
 ----
 
@@ -334,7 +378,7 @@ Returns a date object from a wedo date. (available after ow.loadFormat())
 ow.format.getActualTime(useAlternative) : Date
 ````
 
-Retrieves the current actual time from NIST. The current actual time will be returned in UTC. If useAlternative = true it will use now.httpbin.org.
+Retrieves the current actual time from NIST (through https). The current actual time will be returned in a Date. If useAlternative = true it will use now.httpbin.org (through http)
 
 ----
 

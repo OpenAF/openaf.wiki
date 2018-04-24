@@ -1,6 +1,7 @@
 * [af.compile](#afcompile)
 * [af.compileToClasses](#afcompiletoclasses)
 * [af.cp](#afcp)
+* [af.create2FACredentials](#afcreate2facredentials)
 * [af.crypt](#afcrypt)
 * [af.decrypt](#afdecrypt)
 * [af.e](#afe)
@@ -14,9 +15,16 @@
 * [af.fromArray2Bytes](#affromarray2bytes)
 * [af.fromBase64](#affrombase64)
 * [af.fromBytes2Array](#affrombytes2array)
+* [af.fromBytes2InputStream](#affrombytes2inputstream)
+* [af.fromBytes2OutputStream](#affrombytes2outputstream)
 * [af.fromBytes2String](#affrombytes2string)
+* [af.fromInputStream2Bytes](#affrominputstream2bytes)
+* [af.fromInputStream2String](#affrominputstream2string)
 * [af.fromString2Bytes](#affromstring2bytes)
+* [af.fromString2InputStream](#affromstring2inputstream)
+* [af.fromString2OutputStream](#affromstring2outputstream)
 * [af.fromXML](#affromxml)
+* [af.get2FAToken](#afget2fatoken)
 * [af.getClass](#afgetclass)
 * [af.getDistribution](#afgetdistribution)
 * [af.getOpenAFJar](#afgetopenafjar)
@@ -27,6 +35,7 @@
 * [af.loadRequire](#afloadrequire)
 * [af.mkdir](#afmkdir)
 * [af.mv](#afmv)
+* [af.newOutputStream](#afnewoutputstream)
 * [af.p](#afp)
 * [af.plugin](#afplugin)
 * [af.pnl](#afpnl)
@@ -39,6 +48,7 @@
 * [af.sleep](#afsleep)
 * [af.sync](#afsync)
 * [af.toBase64Bytes](#aftobase64bytes)
+* [af.validate2FA](#afvalidate2fa)
 
 ----
 
@@ -73,6 +83,16 @@ af.cp(aSourceFilePath, aTargetFilePath)
 ````
 
 Tries to copy aSourceFilePath to aTargetFilePath preserving file attributes.
+
+----
+
+## af.create2FACredentials
+
+````javascript
+af.create2FACredentials(anAccountName, anIssuer) : Map
+````
+
+Given anAccountName and anIssuer will create a the 2FA/TOTP (Time-Based One-Time Password) returning a map with the scratchCodes, the verificationCode, the key, the openaf encryptedKey, the QR code URL &nbsp;and the OTP URL.
 
 ----
 
@@ -208,6 +228,26 @@ Converts a Java anArrayOfBytes into a javascript array of integers with the valu
 
 ----
 
+## af.fromBytes2InputStream
+
+````javascript
+af.fromBytes2InputStream(anArrayOfBytes) : Stream
+````
+
+Converts anArrayOfBytes into a ByteArrayInputStream.
+
+----
+
+## af.fromBytes2OutputStream
+
+````javascript
+af.fromBytes2OutputStream(anArrayOfBytes) : Stream
+````
+
+Converts anArrayOfBytes into a ByteArrayOutputStream. After using this stream you can, for example, use .toString and toByteArray methods from the resulting stream.
+
+----
+
 ## af.fromBytes2String
 
 ````javascript
@@ -215,6 +255,26 @@ af.fromBytes2String(anArrayOfBytes) : aString
 ````
 
 Converts anArrayOfBytes into a string.
+
+----
+
+## af.fromInputStream2Bytes
+
+````javascript
+af.fromInputStream2Bytes(aStream) : anArrayOfBytes
+````
+
+
+
+----
+
+## af.fromInputStream2String
+
+````javascript
+af.fromInputStream2String(aStream) : String
+````
+
+Tries to convert an input aStream into a String.
 
 ----
 
@@ -228,6 +288,26 @@ Converts aString into anArrayOfBytes.
 
 ----
 
+## af.fromString2InputStream
+
+````javascript
+af.fromString2InputStream(aString) : Stream
+````
+
+Converts aString into a ByteArrayInputStream.
+
+----
+
+## af.fromString2OutputStream
+
+````javascript
+af.fromString2OutputStream(aString) : Stream
+````
+
+Converts aString into a ByteArrayOutputStream. After using this stream you can, for example, use .toString and toByteArray methods from the resulting stream.
+
+----
+
 ## af.fromXML
 
 ````javascript
@@ -235,6 +315,16 @@ af.fromXML(aXMLObject) : aString
 ````
 
 Converts aXMLObject (E4X) into a String. Warning: beware that E4X is an obsolete object.
+
+----
+
+## af.get2FAToken
+
+````javascript
+af.get2FAToken(aKey) : String
+````
+
+Given 2FA aKey it will return the current token. Note: it will use the current date/time of the system so it must be in sync with the authenticator
 
 ----
 
@@ -335,6 +425,16 @@ af.mv(aSourceFilePath, aTargetFilePath)
 ````
 
 Tries to move aSourceFilePath to aTargetFilePath preserving file attributes.
+
+----
+
+## af.newOutputStream
+
+````javascript
+af.newOutputStream() : Stream
+````
+
+Creates a new ByteArrayOutputStream. After using this stream you can, for example, use .toString and toByteArray methods from the resulting stream.
 
 ----
 
@@ -461,4 +561,14 @@ af.toBase64Bytes(arrayOfBytes) : anArrayOfBytes
 ````
 
 Given arrayOfBytes as a string or an array of bytes in Base 64 will convert it back to an array of bytes.
+
+----
+
+## af.validate2FA
+
+````javascript
+af.validate2FA(aKey, aToken) : boolean
+````
+
+Given aToken and a 2FA aKey returns true if it's valid. Note: it will use the current date/time of the system so it must be in sync with the authenticator app; scratchCodes are not handled.
 
