@@ -65,6 +65,7 @@
 * [isDefined](#isdefined)
 * [isFunction](#isfunction)
 * [isJavaObject](#isjavaobject)
+* [isMap](#ismap)
 * [isNumber](#isnumber)
 * [isObject](#isobject)
 * [isString](#isstring)
@@ -922,6 +923,16 @@ isJavaObject(aObj) : boolean
 ````
 
 Returns true if aObj is a Java object, false otherwise
+
+----
+
+## isMap
+
+````javascript
+isMap(aObj) : boolean
+````
+
+Returns true if aObj is a map, false otherwise.
 
 ----
 

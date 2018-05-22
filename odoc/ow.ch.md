@@ -36,6 +36,7 @@
 * [ow.ch.utils.getLogFilePerDate](#owchutilsgetlogfileperdate)
 * [ow.ch.utils.getLogStashSubscriber](#owchutilsgetlogstashsubscriber)
 * [ow.ch.utils.getMirrorSubscriber](#owchutilsgetmirrorsubscriber)
+* [ow.ch.utils.keepHistory](#owchutilskeephistory)
 * [ow.ch.utils.mvs.list](#owchutilsmvslist)
 * [ow.ch.utils.mvs.remove](#owchutilsmvsremove)
 * [ow.ch.utils.mvs.rename](#owchutilsmvsrename)
@@ -489,6 +490,16 @@ Returns a channel subscriber function that will mirror any changes to aTargetCh 
 
 ----
 
+## ow.ch.utils.keepHistory
+
+````javascript
+ow.ch.utils.keepHistory(timeRepeatExpression, aName, aFunction, withKeys, historySize) : Object
+````
+
+For a given aName channel (preferably a temporary one) will execute aFunction periodically given a timeRepeatExpression (if a Number the ms interval, if a String a cron expression). That aFunction should return aMap for which the withKeys array will be used to determine the keys entries to set it on the provided aName channel (if withKeys is not provided, id will be assumed and filled with nowNano()). The channel aName will be filled with entries with the result of executing aFunction periodically thus keeping an history of results (by default 10 if a historySize is not provided). An object with a stop function will be returned so the keepHistory periodical behaviour of runnning aFunction and keeping the results in the channel aName.
+
+----
+
 ## ow.ch.utils.mvs.list
 
 ````javascript
@@ -549,5 +560,5 @@ setLogOff &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (boolean) Turns off console 
 ow.ch.waitForJobs(aName, aTimeout) : ow.ch
 ````
 
-Each channel subscription (using ow.ch.subscribe) will create internal jobs (threads). To wait for &nbsp;this jobs to finish provide the channel aName and, optionally, aTimeout (defaults to 2.5 seconds).
+Each channel subscription (using ow.ch.subscribe) will create internal jobs (threads). To wait for &nbsp;this jobs to finish provide the channel aName and, optionally, aTimeout.
 

@@ -24,6 +24,8 @@
 * [ow.template](ow.template.md)
 * [ow.test](ow.test.md)
 * [Built-in functions](scope.md)
+* [scopesigil](scopesigil.md)
+* [smb](smb.md)
 * [snmp](snmp.md)
 * [snmpd](snmpd.md)
 * [ssh](ssh.md)
