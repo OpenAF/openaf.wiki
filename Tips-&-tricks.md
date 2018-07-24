@@ -14,3 +14,21 @@ function doStuffWithFiles(aFile) {
    ...
 }
 ````
+
+## OpenAF
+
+### Quick shell and shell commands from openaf-console
+
+Just create an alias like this in Windows:
+
+````javascript
+> alias cmd=sh("cmd " + (__aliasparam.trim().length>0 ? "/c " + __aliasparam : ""), void 0, void 0, true)
+````
+
+or like this in Unix/Cygwin:
+
+````javascript
+> alias cmd=sh("bash " + (__aliasparam.trim().length>0 ? "-c " + __aliasparam : ""), void 0, void 0, true)
+````
+
+Then to use it if just execute "cmd" you will get the full shell and exit will get you back to openaf-console. If you execute "cmd someCommand" the command will be executed.
