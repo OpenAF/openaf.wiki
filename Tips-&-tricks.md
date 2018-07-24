@@ -15,7 +15,7 @@ function doStuffWithFiles(aFile) {
 }
 ````
 
-## OpenAF
+## OpenAF-console
 
 ### Quick shell and shell commands from openaf-console
 
