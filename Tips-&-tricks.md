@@ -40,3 +40,21 @@ or like this in unix:
 Then to use it if just execute "cmd" you will get the full shell and exit will get you back to openaf-console. If you execute "cmd someCommand" the command will be executed.
 
 _Note: nightly builds include an equivalent openaf-console alias "sh"._
+
+## Operating system
+
+### Clipboard interaction
+
+How to get a string from the operating system clipboard:
+
+````javascript
+> var clipboard = java.awt.Toolkit.getDefaultToolkit().getSystemClipboard();
+> clipboard.getData(java.awt.datatransfer.DataFlavor.stringFlavor);
+````
+
+How to set a string to the operating system clipboard:
+
+````javascript
+> var clipboard = java.awt.Toolkit.getDefaultToolkit().getSystemClipboard();
+> clipboard.setContents(new java.awt.datatransfer.StringSelection("something on the clipboard"), null)
+````
