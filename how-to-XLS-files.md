@@ -42,7 +42,7 @@ xls.close(); // Don't forget to close the object to free up used files and resou
 
 And the resulting excel file would look similar to this:
 
-<img src="xls-files-sample-1.png"/>
+<img src="images/xls-files-sample-1.png"/>
 
 *tbc*
 
