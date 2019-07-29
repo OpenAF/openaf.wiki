@@ -67,3 +67,7 @@ ojob autoTestAll.yaml
 ````
 
 But you can use a previous stable openaf build if the ow.test and ojob functionality could be broken by your changes.
+
+## Links
+
+* https://openafs.blogspot.com - OpenAF code snippets and functionality explained
