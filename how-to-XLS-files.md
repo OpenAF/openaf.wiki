@@ -9,6 +9,7 @@ plugin("XLS");
 ## Reading an excel file
 
 *tbc*
+([Get a javascript array from an Excel](https://openafs.blogspot.com/2019/07/get-javascript-array-from-excel.html))
 
 ## Writing an excel file
 
@@ -47,6 +48,8 @@ And the resulting excel file would look similar to this:
 *tbc*
 
 ### Using a template
+
+([Adding a javascript array to an Excel spreadsheet](https://openafs.blogspot.com/2019/07/adding-array-to-excel-spreadsheet.html))
 
 ## Formatting an excel file
 
