@@ -1,0 +1,1 @@
+* [Making it easy to read with $from](https://openafs.blogspot.com/2019/07/making-it-easy-to-read-with-from.html)
