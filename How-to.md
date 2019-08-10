@@ -4,3 +4,4 @@
 * [Handling objects](how-to-Objects)
 * [Use files](how-to-Use-files)
 * [Use excel files](how-to-XLS-files)
+* [Use SVN](https://openafs.blogspot.com/2019/08/using-openafs-svn-plugin.html)
