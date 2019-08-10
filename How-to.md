@@ -2,6 +2,7 @@
 
 * [Formatting](how-to-Formatting)
 * [Handling objects](how-to-Objects)
+* [Handling keyboard input](https://openafs.blogspot.com/2019/08/receiving-keyboard-input.html)
 * [Use environment variables](https://openafs.blogspot.com/2019/08/accessing-environment-variables.html)
 * [Use files](how-to-Use-files)
 * [Use excel files](how-to-XLS-files)
