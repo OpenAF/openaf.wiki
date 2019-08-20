@@ -44,11 +44,11 @@ openaf --update
 
 ## Documentation
 
+* [How to](How-to)
 * [All functions, objects, plugins and libraries](documentation)
 * [oJob](oJob)
 * [OpenAF Channels](OpenAF-Channels)
 * [OpenAF oPromises](OpenAF-oPromise)
-* [How to](How-to)
 * [Code tips & tricks](Tips-&-tricks)
 
 ## Building
