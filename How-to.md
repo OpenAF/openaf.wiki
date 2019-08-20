@@ -46,6 +46,9 @@
 ## SSH
   * [Executing commands remotely via SSH](https://openafs.blogspot.com/2019/08/executing-commands-remotely-via-ssh.html)
 
+## HTTPd
+  * [Micro remote HTTP server file browser](https://openafs.blogspot.com/2019/07/micro-remote-http-file-browser.html)
+
 ## SVN
   * [Use SVN](https://openafs.blogspot.com/2019/08/using-openafs-svn-plugin.html)
 
