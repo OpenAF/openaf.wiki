@@ -12,10 +12,12 @@
   * [Use files](how-to-Use-files)  
 
 ## Format
-  * [Formatting](how-to-Formatting)
+  * [Format bytes abbreviation](https://openafs.blogspot.com/2019/08/format-bytes-abbreviation.html)
+  * [Date diff](https://openafs.blogspot.com/2019/08/date-diff.html)
+  * [Date to/from](https://openafs.blogspot.com/2019/07/date-tofrom-string.html)
 
 ## Objects
-  * [Handling objects](how-to-Objects)
+  * [Making it easy to read with $from](https://openafs.blogspot.com/2019/07/making-it-easy-to-read-with-from.html)
 
 ## Excel
   * [Use excel files](how-to-XLS-files)
