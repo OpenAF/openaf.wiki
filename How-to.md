@@ -7,11 +7,16 @@
   * [How to use OpenAF from Notepad++](https://openafs.blogspot.com/2019/08/how-to-use-openaf-from-notepad.html)
   * [Adding color to OpenAF scripts](https://openafs.blogspot.com/2019/08/adding-color-to-openaf-scripts.html)
   * [Executing code asynchronously (promises)](https://openafs.blogspot.com/2019/07/executing-code-asynchronously-promises.html)
+  * [Protecting from system exit](https://openafs.blogspot.com/2019/08/protecting-from-system-exit.html)
+  * [Encode/Decode base64 in OpenAF](https://openafs.blogspot.com/2019/08/encodedecode-base64-in-openaf.html)
 
 ## OpenAF-console
   * [OpenAF-console color formatting](https://openafs.blogspot.com/2019/08/openaf-console-color-formatting.html)
   * [Timing executions on OpenAF console](https://openafs.blogspot.com/2019/08/timing-executions-on-openaf-console.html)
   * [Increasing the history size for openaf-console](https://openafs.blogspot.com/2019/08/increasing-history-size-for-openaf.html)
+
+## HTTP
+  * [Making REST service calls from OpenAF](https://openafs.blogspot.com/2019/08/making-rest-service-calls-from-openaf.html)
 
 ## oJob
   * [oJob one-liners](https://openafs.blogspot.com/2019/08/ojob-one-liners.html)
