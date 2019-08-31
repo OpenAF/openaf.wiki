@@ -9,6 +9,12 @@
   * [Executing code asynchronously (promises)](https://openafs.blogspot.com/2019/07/executing-code-asynchronously-promises.html)
   * [Protecting from system exit](https://openafs.blogspot.com/2019/08/protecting-from-system-exit.html)
   * [Encode/Decode base64 in OpenAF](https://openafs.blogspot.com/2019/08/encodedecode-base64-in-openaf.html)
+  * [Handling map keys spacing in templates](https://openafs.blogspot.com/2019/08/handling-map-keys-spacing-in-templates.html)
+  * [Using OpenAF's merge)[https://openafs.blogspot.com/2019/08/using-openafs-merge.html]
+  * [Searching map keys and values)[https://openafs.blogspot.com/2019/08/searching-map-keys-and-values.html]
+  * [Easily add a SSL certificate to access an URL](https://openafs.blogspot.com/2019/08/easily-add-ssl-certificate-to-access-url.html)
+  * [Apply selectors to an array](https://openafs.blogspot.com/2019/08/applying-selectors-to-array.html)
+  * [Comparing maps and arrays](https://openafs.blogspot.com/2019/08/comparing-maps-and-arrays.html)
 
 ## OpenAF-console
   * [OpenAF-console color formatting](https://openafs.blogspot.com/2019/08/openaf-console-color-formatting.html)
@@ -24,6 +30,7 @@
 ## DB
   * [Setting DB auto commit](https://openafs.blogspot.com/2019/08/setting-db-auto-commit.html)
   * [Casting values in PostgreSQL and H2 for OpenAF](https://openafs.blogspot.com/2019/08/casting-values-in-postgresql-and-h2-for.html)
+  * [Using an in-memory database](https://openafs.blogspot.com/2019/08/using-in-memory-database.html)
 
 ## Files
   * [Use files](how-to-Use-files)  
