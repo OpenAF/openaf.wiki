@@ -15,6 +15,8 @@
   * [Easily add a SSL certificate to access an URL](https://openafs.blogspot.com/2019/08/easily-add-ssl-certificate-to-access-url.html)
   * [Apply selectors to an array](https://openafs.blogspot.com/2019/08/applying-selectors-to-array.html)
   * [Comparing maps and arrays](https://openafs.blogspot.com/2019/08/comparing-maps-and-arrays.html)
+  * [Is defined or undefined](https://openafs.blogspot.com/2019/09/is-defined-or-undefined.html)
+  * [Quickly validate a YAML file](https://openafs.blogspot.com/2019/09/quickly-validate-yaml-file.html)
 
 ## OpenAF-console
   * [OpenAF-console color formatting](https://openafs.blogspot.com/2019/08/openaf-console-color-formatting.html)
@@ -31,6 +33,7 @@
   * [Setting DB auto commit](https://openafs.blogspot.com/2019/08/setting-db-auto-commit.html)
   * [Casting values in PostgreSQL and H2 for OpenAF](https://openafs.blogspot.com/2019/08/casting-values-in-postgresql-and-h2-for.html)
   * [Using an in-memory database](https://openafs.blogspot.com/2019/08/using-in-memory-database.html)
+  * [How to copy CLOBs between two databases](https://openafs.blogspot.com/2019/09/how-to-copy-clobs-between-two-databases.html)
 
 ## Files
   * [Use files](how-to-Use-files)  
@@ -54,6 +57,7 @@
 ## Email
   * [Sending emails from oJob](https://openafs.blogspot.com/2019/08/sending-emails-from-ojob.html)
   * [Check if an email address is valid for sending emails](https://openafs.blogspot.com/2019/08/check-if-email-address-is-valid-for.html)
+  * [Sending emails](https://openafs.blogspot.com/2019/09/sending-emails.html)
 
 ## SSH
   * [Executing commands remotely via SSH](https://openafs.blogspot.com/2019/08/executing-commands-remotely-via-ssh.html)
@@ -66,3 +70,6 @@
 
 ## AWS
   * [Calling an AWS Lambda function](https://openafs.blogspot.com/2019/08/calling-aws-lambda-function.html)
+
+## SNMP
+  * [Using the SNMP plugin](https://openafs.blogspot.com/2019/09/using-snmp-plugin.html)
