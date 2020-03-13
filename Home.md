@@ -94,6 +94,10 @@ ojob autoTestAll.yaml
 
 But you can use a previous stable openaf build if the ow.test and ojob functionality could be broken by your changes.
 
+## Uninstall
+
+Just delete the original empty folder where you executed the install command.
+
 ## Links
 
 * https://github.com/OpenAF/openaf-templates - Code/oJob templates
