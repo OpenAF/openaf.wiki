@@ -1,13 +1,39 @@
 # OpenAF <a href="/"><img align="right" src="images/openaf_small.png"></a>
 
-## Download
+## Installing
+
+### Operating system install
+
+On an empty folder:
+
+| OS | Command/Instructions |
+|----|----------------------|
+| **Windows** | Download and execute:<br/> https://openaf.io/win64/install.bat |
+| **Mac** | Execute on a Terminal:<br/> wget -O - https://openaf.io/mac64/install.sh \| sh |
+| **Unix x86** | Execute on a shell:<br/> wget -O - https://openaf.io/unix64/install.sh \| sh|
+| **Unix arm32** | Execute on a shell:<br/> wget -O - https://openaf.io/arm32/install.sh \| sh |
+| **Unix arm64** | Execute on a shell:<br/> wget -O - https://openaf.io/arm64/install.sh \| sh |
+
+### Docker container
+
+Use the docker container:
+
+````bash
+docker run -ti openaf/openaf
+````
+
+([more details](#Docker\ containers))
+
+### Download JAR file
+
+Download just the Java JAR file:
 
 | Build | URL |
 |:----- |:--- |
 | Latest stable build | https://openaf.io/openaf.jar |
 | Latest nightly build | https://openaf.io/nightly/openaf.jar |
 
-## Installing 
+and the execute on an empty folder:
 
 ````bash
 java -jar openaf.jar --install
@@ -36,7 +62,7 @@ You can use any of the following docker container images
 
 (see more in [openaf-dockers](https://github.com/OpenAF/openaf-dockers))
 
-## Update
+## Automatic update
 
 ````bash
 openaf --update
@@ -70,4 +96,6 @@ But you can use a previous stable openaf build if the ow.test and ojob functiona
 
 ## Links
 
+* https://github.com/OpenAF/openaf-templates - Code/oJob templates
+* https://openaf.io/opacks - OpenAF packages
 * https://openafs.blogspot.com - OpenAF code snippets and functionality explained
