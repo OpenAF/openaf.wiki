@@ -9,10 +9,10 @@ On an empty folder:
 | OS | Command/Instructions |
 |----|----------------------|
 | **Windows** | Download and execute:<br/> https://openaf.io/win64/install.bat |
-| **Mac** | Execute on a Terminal:<br/> wget -O - https://openaf.io/mac64/install.sh \| sh |
-| **Unix x86** | Execute on a shell:<br/> wget -O - https://openaf.io/unix64/install.sh \| sh|
-| **Unix arm32** | Execute on a shell:<br/> wget -O - https://openaf.io/arm32/install.sh \| sh |
-| **Unix arm64** | Execute on a shell:<br/> wget -O - https://openaf.io/arm64/install.sh \| sh |
+| **Mac** | Execute on a Terminal:<br/>````wget -O - https://openaf.io/mac64/install.sh \| sh```` |
+| **Unix x86** | Execute on a shell:<br/>````wget -O - https://openaf.io/unix64/install.sh \| sh```` |
+| **Unix arm32** | Execute on a shell:<br/>````wget -O - https://openaf.io/arm32/install.sh \| sh```` |
+| **Unix arm64** | Execute on a shell:<br/>````wget -O - https://openaf.io/arm64/install.sh \| sh````|
 
 ### Docker container
 
@@ -61,6 +61,29 @@ You can use any of the following docker container images
 | Based on the main openaf/openaf:nightly image comes with the ojob-common opack pre-installed and running the /openaf/main.yaml ojob. You can customise by copying your main ojob yaml file to /openaf/main.yaml. | ````docker pull openaf/openaf-ojob:nightly```` |
 
 (see more in [openaf-dockers](https://github.com/OpenAF/openaf-dockers))
+
+# How to run a script
+
+## How to run a "Hello World" script
+
+| Step | Instruction | Sample |
+|:----:|-------------|--------|
+| 1 | Create a "hello.js" file | ````print("Hello World!");```` |
+| 2 | Execute on the same folder as the "hello.js" file | ````$ openaf -f hello.js```` |
+
+## How to run in-line code
+
+### Windows
+
+````sh
+PS > openaf -c "print('Hello World!');"
+````
+
+### Unix
+
+````sh
+$ openaf -c 'print("Hello World!");'
+````
 
 ## Automatic update
 
